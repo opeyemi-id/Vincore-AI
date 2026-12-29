@@ -36,8 +36,25 @@ vincoreai/
 ├── CLAUDE.md                          ← You are here
 ├── README.md                          ← Master overview
 ├── website/                           ← Live site (DO NOT MOVE — Vercel dependency)
-│   ├── index.html
-│   └── lead-follow-up-problem.html
+│   ├── index.html                     ← Homepage
+│   ├── portfolio.html                 ← Portfolio page (/portfolio)
+│   ├── portfolio-project.html         ← Case study template, filled from projects.json
+│   ├── lead-follow-up-problem.html    ← Article
+│   ├── hidden-cost-of-slow-lead-response.html   ← Article
+│   ├── ai-governance-before-scaling-ai.html     ← Article
+│   ├── vercel.json                    ← Clean URLs, redirects, portfolio rewrite (see below)
+│   └── assets/
+│       ├── favicon.svg                ← Browser tab icon (orb and orbit ring)
+│       ├── images/profile/            ← Profile photo (opeyemi.jpg) and README.md
+│       └── portfolio/
+│           ├── projects.json          ← Project data for portfolio and case study pages
+│           ├── README.md
+│           └── projects/<slug>/screens/   ← Media folders per project (beauty-studio-booking, document-intelligence-system, gtm-automation-platform, nara, speed-to-lead)
+├── archive/                           ← Not deployed, holds removed sections kept for later restoration
+├── agents/                            ← context.md
+├── clients/                           ← README.md
+├── docs/                              ← brand/, business/, outreach/, portfolio/, templates/ notes
+├── proposals/                         ← README.md
 ├── 00-vincore-brain/                  ← Single source of truth for all Vincore knowledge
 ├── 00-dashboard/                      ← Executive summary and quick navigation
 ├── 00-document-register/              ← Master index of all controlled documents
@@ -58,6 +75,8 @@ vincoreai/
 ├── 15-training-knowledge-base/        ← Learning, research, documentation
 └── 16-archive/                        ← Inactive files, old versions
 ```
+
+**How site URLs work (`website/vercel.json`):** `website/` is the deploy root. `cleanUrls` is on and `trailingSlash` is off, so pages are served without `.html` (for example `/portfolio`, `/lead-follow-up-problem`). `/index.html` and `/lead-follow-up-problem.html` redirect (301) to their clean URLs. `/portfolio/projects/:slug` is rewritten to `portfolio-project.html`, which reads the slug from the URL and loads that project from `assets/portfolio/projects.json`. Use absolute paths starting with `/` for shared assets so they also work on nested routes.
 
 ---
 
