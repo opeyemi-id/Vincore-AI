@@ -430,32 +430,66 @@ h2.sec{font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;max-width:680px}
 }
 .dash-note i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:blink 2s infinite;font-style:normal}
 
-/* ===== WHY / GLOBAL ===== */
+/* ===== WHY VINCORE ===== */
 .why{background:var(--white);padding:130px 0}
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-top:20px}
-.why-map{position:relative;border-radius:20px;overflow:hidden;background:var(--navy-deep);min-height:420px;border:1px solid rgba(8,28,58,.15);box-shadow:0 30px 70px rgba(8,28,58,.18)}
-#mapCanvas{position:absolute;inset:0;width:100%;height:100%}
-.map-caption{
-  position:absolute;left:20px;bottom:18px;right:20px;z-index:2;
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  font-size:.74rem;color:rgba(214,226,248,.6);
+.why-panel{
+  position:relative;margin-top:56px;padding:64px 28px 52px;border-radius:20px;overflow:hidden;
+  background:
+    radial-gradient(70% 55% at 50% 0%,rgba(33,150,243,.24) 0%,rgba(33,150,243,0) 70%),
+    radial-gradient(circle,rgba(120,160,230,.16) 0 1px,transparent 1.4px) 0 0/22px 22px,
+    var(--navy-deep);
+  border:1px solid rgba(8,28,58,.15);box-shadow:0 30px 70px rgba(8,28,58,.18);
 }
-.map-caption b{color:var(--cyan);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem}
-.why-points{display:flex;flex-direction:column;gap:8px;margin-top:40px}
-.why-point{
-  display:flex;gap:18px;padding:22px;border-radius:16px;
-  transition:background .3s,box-shadow .3s;
+.why-points{position:relative;display:grid;grid-template-columns:repeat(3,1fr)}
+.why-point{position:relative;padding:58px 28px 8px}
+.why-node{position:absolute;left:28px;top:0;width:28px;height:28px;z-index:2}
+.why-node::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:rgba(84,224,255,.16);border:1px solid rgba(84,224,255,.38);
+  animation:whyPulse 3.6s ease-in-out infinite;
 }
-.why-point:hover{background:var(--paper);box-shadow:0 14px 38px rgba(8,28,58,.08)}
+.why-node::after{
+  content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 12px rgba(84,224,255,.9);
+}
+.why-node i{position:absolute;right:-5px;top:-3px;width:4px;height:4px;border-radius:50%;background:var(--cyan);opacity:.75;box-shadow:0 0 6px rgba(84,224,255,.8)}
+.why-point:nth-child(2) .why-node::before{animation-delay:1.2s}
+.why-point:nth-child(3) .why-node::before{animation-delay:2.4s}
+@keyframes whyPulse{0%,100%{transform:scale(.82);opacity:.75}50%{transform:scale(1.12);opacity:1}}
+.why-link{position:absolute;z-index:1;overflow:visible;fill:none;stroke:rgba(84,224,255,.35);stroke-width:1.3;transition:clip-path 1.4s var(--ease) .5s}
+.why-link path{vector-effect:non-scaling-stroke}
+.why-link-h{left:42px;top:-16px;width:100%;height:30px;clip-path:inset(-20px 100% -20px 0)}
+.why-link-v{display:none}
+.why-panel.visible .why-link-h{clip-path:inset(-20px 0 -20px 0)}
 .why-ic{
   width:46px;height:46px;border-radius:12px;flex-shrink:0;
   background:linear-gradient(135deg,var(--blue),#0d2b5c);
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 18px rgba(33,150,243,.25);
+  box-shadow:0 8px 18px rgba(33,150,243,.25);border:1px solid rgba(84,224,255,.18);
 }
 .why-ic svg{width:20px;height:20px;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.why-point h3{font-size:1.06rem;margin-bottom:6px}
-.why-point p{font-size:.87rem;line-height:1.7;color:var(--muted)}
+.why-point h3{font-size:1.1rem;margin:22px 0 10px;color:#fff}
+.why-point p{font-size:.9rem;line-height:1.72;color:rgba(214,226,248,.74)}
+@media (max-width:900px){
+  .why-panel{padding:36px 24px}
+  .why-points{grid-template-columns:1fr}
+  .why-point{display:grid;grid-template-columns:46px 1fr;column-gap:20px;align-items:start;padding:0 0 36px 48px}
+  .why-point:last-child{padding-bottom:0}
+  .why-node{left:0;top:9px}
+  .why-point h3{margin:0 0 8px}
+  .why-link-h{display:none}
+  .why-link-v{display:block;left:6px;top:23px;width:16px;height:100%;clip-path:inset(0 -20px 100% -20px)}
+  .why-panel.visible .why-link-v{clip-path:inset(0 -20px 0 -20px)}
+}
+@media (max-width:520px){
+  .why-panel{padding:30px 20px}
+  .why-point{display:block;padding-left:46px}
+  .why-point h3{margin:18px 0 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .why-node::before{animation:none}
+  .why-link,.why-panel.visible .why-link{transition:none;clip-path:none}
+}
 
 /* ===== INSIGHTS ===== */
 .work{background:var(--paper);padding:130px 0}
@@ -776,7 +810,6 @@ h2.sec{font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;max-width:680px}
   .hero-console{position:relative;top:0;transform:none;margin:0 auto}
   .svc-grid,.prob-grid{grid-template-columns:1fr}
   .dash-grid{grid-template-columns:1fr 1fr}
-  .why-grid{grid-template-columns:1fr}
   .work-grid{grid-template-columns:1fr 1fr}
   .proc-track{grid-template-columns:1fr 1fr;row-gap:60px}
   .proc-line{display:none}
@@ -1135,39 +1168,40 @@ h2.sec{font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;max-width:680px}
   </div>
 </section>
 
-<!-- ============ WHY / GLOBAL ============ -->
-<section class="why" id="why" data-screen-label="Global Reach">
+<!-- ============ WHY VINCORE ============ -->
+<section class="why" id="why" data-screen-label="Why Vincore">
   <div class="wrap">
-    <span class="eyebrow reveal">Global Reach</span>
-    <h2 class="sec reveal" data-delay="1">Serving clients across six markets</h2>
+    <span class="eyebrow reveal">Why Vincore</span>
+    <h2 class="sec reveal" data-delay="1">Strategy first. Systems that&nbsp;last.</h2>
 
-    <div class="why-grid">
-      <div class="why-map reveal" data-delay="1">
-        <canvas id="mapCanvas" aria-label="Global client network visualization"></canvas>
-        <div class="map-caption"><b>Serving clients in</b><span>Nigeria · United States · Canada · United Kingdom · Australia · Europe</span></div>
-      </div>
-      <div>
-        <div class="why-points">
-          <div class="why-point reveal" data-delay="0">
-            <span class="why-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
-            <div>
-              <h3>Business-First Approach</h3>
-              <p>Every engagement begins with your business objectives, not a product demo. We diagnose before we prescribe.</p>
-            </div>
+    <div class="why-panel reveal" data-delay="1">
+      <div class="why-points">
+        <div class="why-point reveal" data-delay="1">
+          <span class="why-node" aria-hidden="true"><i></i></span>
+          <svg class="why-link why-link-h" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q50 -14 100 30"/></svg>
+          <svg class="why-link why-link-v" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0 Q2 50 8 100"/></svg>
+          <span class="why-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <div>
+            <h3>Business-First Approach</h3>
+            <p>Every engagement begins with your business objectives, not a product demo. We diagnose before we prescribe.</p>
           </div>
-          <div class="why-point reveal" data-delay="1">
-            <span class="why-ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg></span>
-            <div>
-              <h3>Operational Depth</h3>
-              <p>Our expertise covers governance, process improvement, and operational excellence. AI tooling is one part of the work.</p>
-            </div>
+        </div>
+        <div class="why-point reveal" data-delay="2">
+          <span class="why-node" aria-hidden="true"><i></i></span>
+          <svg class="why-link why-link-h" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q50 -14 100 30"/></svg>
+          <svg class="why-link why-link-v" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0 Q2 50 8 100"/></svg>
+          <span class="why-ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg></span>
+          <div>
+            <h3>Operational Depth</h3>
+            <p>Our expertise covers governance, process improvement, and operational excellence. AI tooling is one part of the work.</p>
           </div>
-          <div class="why-point reveal" data-delay="2">
-            <span class="why-ic"><svg viewBox="0 0 24 24"><path d="M5 19l7-14 7 14"/><path d="M8.5 13h7"/><path d="M12 19v3"/></svg></span>
-            <div>
-              <h3>Strategy to Implementation</h3>
-              <p>We don't stop at the roadmap. We build the systems, deploy them, and embed them in how your team works, so the change outlasts the final presentation.</p>
-            </div>
+        </div>
+        <div class="why-point reveal" data-delay="3">
+          <span class="why-node" aria-hidden="true"><i></i></span>
+          <span class="why-ic"><svg viewBox="0 0 24 24"><path d="M5 19l7-14 7 14"/><path d="M8.5 13h7"/><path d="M12 19v3"/></svg></span>
+          <div>
+            <h3>Strategy to Implementation</h3>
+            <p>We don't stop at the roadmap. We build the systems, deploy them, and embed them in how your team works, so the change outlasts the final presentation.</p>
           </div>
         </div>
       </div>
@@ -1736,63 +1770,6 @@ function loop(t){
   requestAnimationFrame(loop);
 }
 if (reduceMotion) { drawGlobe(0); } else { requestAnimationFrame(loop); }
-
-/* ===================== WORLD MAP CANVAS ===================== */
-var map = document.getElementById('mapCanvas');
-var mctx = map.getContext('2d');
-var mapVisible = false;
-var pins = [
-  {x:.22,y:.38},{x:.30,y:.52},{x:.47,y:.30},{x:.52,y:.45},
-  {x:.55,y:.62},{x:.63,y:.35},{x:.72,y:.5},{x:.82,y:.62},{x:.86,y:.4}
-];
-function mapResize(){
-  var w = map.clientWidth, h = map.clientHeight;
-  map.width = w * DPR; map.height = h * DPR;
-  mctx.setTransform(DPR,0,0,DPR,0,0);
-}
-mapResize();
-window.addEventListener('resize', mapResize);
-new IntersectionObserver(function(en){ mapVisible = en[0].isIntersecting; }, {threshold: 0}).observe(map);
-
-function drawMap(t){
-  var w = map.clientWidth, h = map.clientHeight;
-  mctx.clearRect(0,0,w,h);
-  mctx.fillStyle = 'rgba(120,160,230,0.12)';
-  for (var gy = 0; gy < h; gy += 22){
-    for (var gx = 0; gx < w; gx += 22){
-      mctx.fillRect(gx, gy, 1.4, 1.4);
-    }
-  }
-  for (var i = 0; i < pins.length - 1; i++){
-    var a = pins[i], b = pins[i+1];
-    var ax = a.x*w, ay = a.y*h, bx = b.x*w, by = b.y*h;
-    mctx.strokeStyle = 'rgba(84,224,255,0.22)';
-    mctx.lineWidth = 1;
-    mctx.beginPath();
-    mctx.moveTo(ax, ay);
-    mctx.quadraticCurveTo((ax+bx)/2, Math.min(ay,by) - 46, bx, by);
-    mctx.stroke();
-    var pos = ((t * 0.00012) + i * 0.18) % 1;
-    var qx = (1-pos)*(1-pos)*ax + 2*(1-pos)*pos*((ax+bx)/2) + pos*pos*bx;
-    var qy = (1-pos)*(1-pos)*ay + 2*(1-pos)*pos*(Math.min(ay,by)-46) + pos*pos*by;
-    mctx.fillStyle = 'rgba(84,224,255,0.9)';
-    mctx.beginPath(); mctx.arc(qx, qy, 2, 0, Math.PI*2); mctx.fill();
-  }
-  for (var p = 0; p < pins.length; p++){
-    var pin = pins[p];
-    var px = pin.x*w, py = pin.y*h;
-    var pulse = (Math.sin(t*0.002 + p*1.3) + 1)/2;
-    mctx.fillStyle = 'rgba(84,224,255,' + (0.12 + pulse*0.1) + ')';
-    mctx.beginPath(); mctx.arc(px, py, 8 + pulse*5, 0, Math.PI*2); mctx.fill();
-    mctx.fillStyle = '#54E0FF';
-    mctx.beginPath(); mctx.arc(px, py, 3, 0, Math.PI*2); mctx.fill();
-  }
-}
-function mapLoop(t){
-  if (mapVisible && !reduceMotion) drawMap(t);
-  requestAnimationFrame(mapLoop);
-}
-if (reduceMotion) { drawMap(0); } else { requestAnimationFrame(mapLoop); }
 
 /* ===================== CURSOR GLOW ===================== */
 var glow = document.getElementById('cursorGlow');
